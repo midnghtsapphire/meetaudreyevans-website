@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeetAudreyEvans.com — Life Hub</title>
+  <meta name="description" content="Central hub for Audrey Evans - music, data intelligence, apps, and innovations by Freedom Angel Corp" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💜</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg-dark: #050508;
+      --bg-card: rgba(255,255,255,0.03);
+      --border: rgba(255,255,255,0.08);
+      --text: #e4e4e7;
+      --text-muted: #71717a;
+      --accent: #c084fc;
+      --accent-glow: rgba(192,132,252,0.3);
+      --pink: #f472b6;
+      --cyan: #22d3ee;
+    }
+    
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    
+    /* Animated background */
+    .bg {
+      position: fixed; inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(192,132,252,0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 60%, rgba(244,114,182,0.1), transparent),
+        radial-gradient(ellipse 50% 30% at 20% 80%, rgba(34,211,238,0.08), transparent);
+      pointer-events: none; z-index: 0;
+    }
+    
+    .container {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto;
+      padding: 60px 20px 100px;
+    }
+    
+    /* Header */
+    header {
+      text-align: center; margin-bottom: 60px;
+    }
+    .logo {
+      font-size: 3.5rem; margin-bottom: 16px;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-10px)}
+    }
+    h1 {
+      font-size: clamp(1.8rem,5vw,2.8rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--cyan) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--text-muted); font-size: 1.1rem;
+    }
+    
+    /* Status bar */
+    .status-bar {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 100px;
+      font-family: 'Space Mono', monospace; font-size: 0.8rem;
+      margin-top: 20px;
+    }
+    .status-dot {
+      width: 8px; height: 8px; background: #10b981;
+      border-radius: 50%; animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100%{opacity:1}
+      50%{opacity:0.5}
+    }
+    
+    /* Section titles */
+    .section-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin: 40px 0 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+    
+    /* App grid */
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    
+    .app-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+    }
+    .app-card:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 30px var(--accent-glow);
+    }
+    .app-icon {
+      font-size: 2rem; margin-bottom: 12px;
+    }
+    .app-name {
+      font-weight: 600; font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+    .app-desc {
+      color: var(--text-muted); font-size: 0.9rem;
+    }
+    .app-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-top: 12px;
+      background: rgba(16,185,129,0.15);
+      color: #10b981;
+    }
+    .app-badge.blue { background: rgba(34,211,238,0.15); color: var(--cyan); }
+    .app-badge.pink { background: rgba(244,114,182,0.15); color: var(--pink); }
+    .app-badge.purple { background: rgba(192,132,252,0.15); color: var(--accent); }
+    
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .stat-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px; text-align: center;
+    }
+    .stat-value {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.8rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label {
+      color: var(--text-muted); font-size: 0.8rem;
+      margin-top: 4px;
+    }
+    
+    /* Footer */
+    footer {
+      text-align: center; margin-top: 80px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    footer a {
+      color: var(--accent); text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="container">
+    <header>
+      <div class="logo">💜</div>
+      <h1>MeetAudreyEvans</h1>
+      <p class="subtitle">Life Hub — Music, Data Intelligence & Innovation</p>
+      <div class="status-bar">
+        <span class="status-dot"></span>
+        <span>All Systems Operational</span>
+      </div>
+    </header>
+    
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">80+</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">12</div>
+        <div class="stat-label">Categories</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Active Platforms</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">24/7</div>
+        <div class="stat-label">Automation</div>
+      </div>
+    </div>
+    
+    <!-- Main Apps -->
+    <div class="section-title">🎵 Music Production</div>
+    <div class="app-grid">
+      <a href="https://midnghtsapphire.github.io/revvel-music-studio/" class="app-card" target="_blank">
+        <div class="app-icon">🎹</div>
+        <div class="app-name">Revvel Music Studio</div>
+        <div class="app-desc">Professional audio processing, mastering & stem separation</div>
+        <span class="app-badge">Web + CLI</span>
+      </a>
+      <a href="https://midnghtsapphire.github.io/Meetaudreyevans/" class="app-card" target="_blank">
+        <div class="app-icon">🎤</div>
+        <div class="app-name">Music Dashboard</div>
+        <div class="app-desc">Artist profile, trends, distribution tracker</div>
+        <span class="app-badge pink">Live</span>
+      </a>
+      <a href="https://soundcloud.com" class="app-card" target="_blank">
+        <div class="app-icon">☁️</div>
+        <div class="app-name">SoundCloud</div>
+        <div class="app-desc">Music streaming & sharing</div>
+        <span class="app-badge blue">External</span>
+      </a>
+    </div>
+    
+    <!-- Data & AI -->
+    <div class="section-title">🧠 Data Intelligence</div>
+    <div class="app-grid">
+      <a href="https://midnghtsapphire.github.io/Meetaudreyevans/datascope-enhanced" class="app-card" target="_blank">
+        <div class="app-icon">🔍</div>
+        <div class="app-name">DataScope Enhanced</div>
+        <div class="app-desc">Cybersecurity threat dashboard & analysis</div>
+        <span class="app-badge">Live</span>
+      </a>
+      <a href="https://github.com/midnghtsapphire/neurooz" class="app-card" target="_blank">
+        <div class="app-icon">🧠</div>
+        <div class="app-name">Neurooz</div>
+        <div class="app-desc">AI-Powered ADHD Productivity & Financial Guardian</div>
+        <span class="app-badge purple">GitHub</span>
+      </a>
+      <a href="https://github.com/midnghtsapphire/growlingeyes" class="app-card" target="_blank">
+        <div class="app-icon">👁️</div>
+        <div class="app-name">GrowlingEyes OSINT</div>
+        <div class="app-desc">Real-time maritime, air, cyber threat monitoring</div>
+        <span class="app-badge pink">Private</span>
+      </a>
+    </div>
+    
+    <!-- Tools & Apps -->
+    <div class="section-title">🛠️ Tools & Utilities</div>
+    <div class="app-grid">
+      <a href="https://github.com/midnghtsapphire/thealttext-backend" class="app-card" target="_blank">
+        <div class="app-icon">📝</div>
+        <div class="app-name">TheAltText</div>
+        <div class="app-desc">AI-powered image alt text generation</div>
+        <span class="app-badge blue">Backend</span>
+      </a>
+      <a href="https://github.com/midnghtsapphire/zeuroo" class="app-card" target="_blank">
+        <div class="app-icon">💰</div>
+        <div class="app-name">Zeuroo</div>
+        <div class="app-desc">AI Gateway & Cost Optimizer</div>
+        <span class="app-badge">GitHub</span>
+      </a>
+      <a href="https://github.com/midnghtsapphire/universal-sar-app" class="app-card" target="_blank">
+        <div class="app-icon">🚁</div>
+        <div class="app-name">Universal SAR</div>
+        <div class="app-desc">Search & Rescue Application</div>
+        <span class="app-badge pink">FOSS</span>
+      </a>
+    </div>
+    
+    <!-- Standards & Docs -->
+    <div class="section-title">📚 Standards & Docs</div>
+    <div class="app-grid">
+      <a href="https://github.com/midnghtsapphire/revvel-standards" class="app-card" target="_blank">
+        <div class="app-icon">📋</div>
+        <div class="app-name">Revvel Standards</div>
+        <div class="app-desc">Single source of truth for all processes & specs</div>
+        <span class="app-badge purple">12 Standards</span>
+      </a>
+      <a href="https://github.com/midnghtsapphire/meetaudreyevans-dashboard" class="app-card" target="_blank">
+        <div class="app-icon">📊</div>
+        <div class="app-name">Analytics Dashboard</div>
+        <div class="app-desc">Analytics & management dashboard</div>
+        <span class="app-badge">GitHub</span>
+      </a>
+      <a href="https://github.com/midnghtsapphire/marketing-automation-standalone" class="app-card" target="_blank">
+        <div class="app-icon">📣</div>
+        <div class="app-name">Marketing Automation</div>
+        <div class="app-desc">Social media scheduling & TikTok integration</div>
+        <span class="app-badge blue">Active</span>
+      </a>
+    </div>
+    
+    <footer>
+      <p>Built by <a href="https://github.com/midnghtsapphire">MIDNGHTSAPPHIRE</a> • Freedom Angel Corp</p>
+      <p style="margin-top:8px;font-size:0.85rem;">Zero-Human Automation Framework • MCP + CLI Ready</p>
+    </footer>
+  </div>
+</body>
+</html>
